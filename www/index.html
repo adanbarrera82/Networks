@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>HTTP Server</title>
+ <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+ <div class="container">
+ <header>
+ <h1>HTTP Server</h1>
+ <p class="subtitle">A multithreaded HTTP/1.1 server built from raw Python sockets</p>
+ </header>
+
+ <section class="card">
+ <h2>Server Features</h2>
+ <ul>
+ <li><strong>GET</strong> — Serve static files with proper MIME types</li>
+ <li><strong>POST</strong> — Accept form data and file uploads</li>
+ <li><strong>Multithreaded</strong> — Handle multiple clients simultaneously</li>
+ <li><strong>Keep-Alive</strong> — Persistent HTTP/1.1 connections</li>
+ <li><strong>Logging</strong> — Apache-style access logs</li>
+ <li><strong>Security</strong> — Directory traversal prevention</li>
+ </ul>
+ </section>
+
+ <section class="card">
+ <h2>Test Form (POST)</h2>
+ <p>Submit this form to test POST request handling:</p>
+ <form method="POST" action="/submit">
+ <div class="form-group">
+ <label for="name">Name:</label>
+ <input type="text" id="name" name="name" placeholder="Your name" required>
+ </div>
+ <div class="form-group">
+ <label for="message">Message:</label>
+ <textarea id="message" name="message" rows="3" placeholder="Type a message..."></textarea>
+ </div>
+ <button type="submit">Send POST Request →</button>
+ </form>
+ </section>
+
+ <section class="card">
+ <h2>File Upload (Multipart POST)</h2>
+ <p>Upload a file to test multipart/form-data handling:</p>
+ <form method="POST" action="/upload" enctype="multipart/form-data">
+ <div class="form-group">
+ <input type="file" id="file" name="file" required>
+ </div>
+ <button type="submit">Upload File →</button>
+ </form>
+ </section>
+
+ <section class="card">
+ <h2>Test Links</h2>
+ <div class="links">
+ <a href="/about.html">About Page</a>
+ <a href="/css/style.css">CSS File (raw)</a>
+ <a href="/nonexistent">404 Test</a>
+ <a href="/js/app.js">JavaScript File</a>
+ </div>
+ </section>
+
+ <footer>
+ <p>CSCI Networks Course — Final Project | Built with Python sockets, no frameworks</p>
+ </footer>
+ </div>
+</body>
+</html>

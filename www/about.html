@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>About — HTTP Server</title>
+ <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+ <div class="container">
+ <header>
+ <h1>About HTTP</h1>
+ <p class="subtitle">How this server works under the hood</p>
+ </header>
+
+ <section class="card">
+ <h2>Architecture</h2>
+ <p>This server is built entirely from Python's low-level <code>socket</code> module.
+ No frameworks like Flask or Django are used — every HTTP header is parsed and
+ every response is constructed manually.</p>
+ <br>
+ <p>When a client (browser) connects:</p>
+ <ul>
+ <li><strong>TCP Handshake</strong> — The OS handles SYN/SYN-ACK/ACK</li>
+ <li><strong>Socket Accept</strong> — Server accepts the connection</li>
+ <li><strong>Thread Spawn</strong> — A new thread handles this client</li>
+ <li><strong>Request Parse</strong> — Raw bytes are parsed into method, path, headers</li>
+ <li><strong>Route &amp; Handle</strong> — GET serves files, POST processes data</li>
+ <li><strong>Response Build</strong> — Status line + headers + body are assembled</li>
+ <li><strong>Socket Send</strong> — Response bytes are sent back to client</li>
+ <li><strong>Keep-Alive</strong> — Connection stays open for more requests</li>
+ </ul>
+ </section>
+
+ <section class="card">
+ <h2>Security Features</h2>
+ <ul>
+ <li><strong>Path Traversal Prevention</strong> — Resolves real paths and blocks anything outside web root</li>
+ <li><strong>Request Size Limits</strong> — Rejects uploads over 10 MB</li>
+ <li><strong>Input Sanitization</strong> — Filenames are sanitized during upload</li>
+ <li><strong>Error Handling</strong> — Exceptions are caught and logged, not exposed to clients</li>
+ </ul>
+ </section>
+
+ <section class="card">
+ <h2>Network Concepts Demonstrated</h2>
+ <ul>
+ <li><strong>TCP Socket Programming</strong> — Connection-oriented, reliable transport</li>
+ <li><strong>HTTP Protocol</strong> — Request/response format, headers, status codes</li>
+ <li><strong>Concurrency</strong> — Multithreading for handling multiple clients</li>
+ <li><strong>MIME Types</strong> — Content-Type negotiation</li>
+ <li><strong>Persistent Connections</strong> — HTTP/1.1 keep-alive</li>
+ <li><strong>URL Encoding</strong> — Path decoding and query parameter parsing</li>
+ </ul>
+ </section>
+
+ <div style="text-align: center; margin-top: 2rem;">
+ <a href="/" class="links" style="display:inline-block; padding: 0.6rem 1.2rem;
+ background: #1e293b; border: 1px solid #334155; border-radius: 8px;
+ color: #60a5fa; text-decoration: none;">← Back to Home</a>
+ </div>
+
+ <footer>
+ <p>CSCI Networks Course — Final Project</p>
+ </footer>
+ </div>
+</body>
+</html>
